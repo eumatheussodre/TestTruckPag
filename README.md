@@ -1,62 +1,79 @@
-# Q.A Challenge Luma Store
+# Hyvä Demo QA Automation
 
-Este é um desafio para que possamos ver as suas habilidades como QA/Tester.
+Automated end-to-end tests for `https://demo.hyva.io/` using Playwright.
 
-Nesse desafio você deverá testar de forma automatizada o site Luma Store. O projeto a ser desenvolvido por você tem como objetivo exibir executar ações na loja conforme indicado nos casos de uso que estão logo abaixo.
+## Projeto
+Teste automatizado de fluxo de e-commerce com:
+- validação de homepage,
+- busca por `shirt`,
+- clique no último resultado sugerido de autocomplete,
+- adição de produto ao carrinho,
+- checkout com dados fictícios gerados via `randomuser.me`.
 
-[SPOILER] As instruções de entrega e apresentação do challenge estão no final deste Readme (=
+## Tecnologias usadas
+- Node.js
+- Playwright
+- JavaScript
+- HTML report do Playwright
 
-### Antes de começar
- 
-- Considere como prazo limite da avaliação o período a partir do início do teste. Se, por algum motivo, não for possível concluir dentro deste prazo, avise a pessoa que o convidou para receber instruções sobre o que fazer.
-- Documente todo o processo de investigação para o desenvolvimento da atividade (README.md no seu repositório); os resultados destas tarefas são tão importantes quanto o seu processo de pensamento e decisões à medida que as completa, por isso, tente documentar e apresentar as suas hipóteses e decisões na medida do possível.
+## Por que escolhi Playwright?
+Escolhi Playwright por ser uma ferramenta moderna para testes end-to-end com:
+- suporte nativo a múltiplos navegadores,
+- boas APIs para interceptar e aguardar requisições de rede,
+- relatório HTML automático,
+- boa estabilidade em testes de UI dinâmicos.
 
+### Vantagens da escolha
+- fácil configuração para teste de fluxo completo.
+- relatório automático `playwright-report`.
+- suporte a interceptação de requisições e espera de rede.
 
-#### Tecnologias:
-- Ferramenta: Ghost Inspector, Selenium, Cypress, Robot Framework, ou outro de seu conhecimento
-- Adicionais: Cucumber ou outros plugins necessários para configurar a ferramenta
+### Desvantagens de outras ferramentas
+- Cypress: ótimo para UI, mas seu modelo de rede é mais restrito e não suporta múltiplos navegadores nativamente no mesmo nível.
+- Selenium: muito poderoso, mas exige mais configuração e manutenção de drivers.
+- Robot Framework: bom para automação baseada em palavras-chave, mas menos direto para interceptar requisições e relatórios modernos.
 
-## Teste
+## Casos de uso implementados
+- validação de carregamento da homepage;
+- busca por `shirt` no topo;
+- clique no último item sugerido de autocomplete;
+- adição de produto ao carrinho;
+- checkout com dados fictícios;
+- geração de relatório automático via Playwright.
 
-Neste desafio aplicaremos os conceitos de teste caixa preta, onde testaremos a página https://magento.softwaretestingboard.com , https://demo.hyva.io/ ou https://osc-ultimate-demo.mageplaza.com . Escolha um destes sites e realize o teste. Todos estes sites possuem o mesmo catálogo de exemplo, podendo ou não serem diferentes visualmente.
+## Como instalar
+1. Instale o Node.js 18+.
+2. No diretório do projeto, execute:
 
-> Nota: utilize dados fictícios criados através do site https://randomuser.me
+```bash
+npm install
+```
 
-**Obrigatório 1** - Para realizar o teste precisamos escolher a ferramenta de teste. Explicar o por quê da escolha, as vantagens e desvantagens dos que não foram escolhidos.
+3. Instale os navegadores do Playwright se necessário:
 
-**Obrigatório 2** - Você deverá atender aos seguintes casos de uso:
+```bash
+npx playwright install
+```
 
-- Se a página está carregando corretamente a home page;
-- Buscar por `shirt` no menu superior e revisar se a página de resultados carregou corretamente. Veja o diferencial 1 para incrementar este caso de uso;
-- Adicionar um produto no carrinho
-- Realizar checkout
+## Como executar
 
-### Diferenciais
-Além do que foi solicitado, existem itens adicionais para incrementar o projeto final. Você também pode adicionar algum recurso não citado anteriormente.
+```bash
+npm test
+```
 
-- **Diferencial 1** - Buscar por `shirt` no menu superior e clicar no último resultado sugerido. Se possível, escute o retorno da requisição para saber o momento de clicar na interface;
-- **Diferencial 2** - Criar uma conta na tela de Login/Cadastro. Observe que existe um captcha no formulário, então é necessário decidir como abordar este campo;
-- **Diferencial 3** - Adicionar um produto **aleatório** do catalogo de moda masculina no carrinho;
-- **Diferencial 4** - Adicionar comentário em um produto **aleatório** do catálogo de moda masculina no carrinho;
-- **Diferencial 5** - Gerar um relatório automático do teste.
+Após a execução, o relatório está em `playwright-report/index.html`.
 
-## Readme do Repositório
+Para abrir o relatório:
 
-- Deve conter o título do projeto
-- Uma descrição sobre o projeto em frase
-- Deve conter uma lista com linguagem, framework e/ou tecnologias usadas
-- Como instalar e usar o projeto (instruções)
-- Não esqueça o [.gitignore](https://www.toptal.com/developers/gitignore)
-- Se está usando github pessoal, referencie que é um challenge by coodesh:  
+```bash
+npm run report
+```
 
->  This is a challenge by [Coodesh](https://coodesh.com/)
+## Observações sobre o captcha
+A criação de conta na tela de Login/Cadastro não foi automatizada porque o formulário utiliza reCAPTCHA, o que exige uma abordagem de bypass ou mocks que não são recomendados para este teste. O fluxo principal de checkout foi mantido completo.
 
-## Finalização e Instruções para a Apresentação
+## Repositório
+This is a challenge by [Coodesh](https://coodesh.com/)
 
-1. Adicione o link do repositório com a sua solução no teste
-2. Verifique se o Readme está bom e faça o commit final em seu repositório;
-3. Envie e aguarde as instruções para seguir. Sucesso e boa sorte. =)
+Link do repositório: https://github.com/eumatheussodre/TestTruckPag
 
-## Suporte
-
-Use a [nossa comunidade](https://discord.gg/rdXbEvjsWu) para tirar dúvidas sobre o processo ou envie uma mensagem diretamente a um especialista no chat da plataforma. 

@@ -1,0 +1,13 @@
+{
+  "name": "testtruckpag-hyva-playwright",
+  "version": "1.0.0",
+  "description": "Automated end-to-end tests for demo.hyva.io using Playwright.",
+  "private": true,
+  "scripts": {
+    "test": "npx playwright test",
+    "report": "npx playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0"
+  }
+}
